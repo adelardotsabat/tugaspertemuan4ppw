@@ -10,18 +10,91 @@
     <x-stat-card label="Skills" :value="$totalSkills" color="text-orange-600" />
 </div>
 
-@if(session('success'))
-    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-6 text-sm">
-        {{ session('success') }}
-    </div>
-@endif
-
 {{-- Latihan Mandiri: card Published / Draft & Messages --}}
 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
     <x-stat-card label="Published" :value="$publishedProjects" color="text-green-600" />
     <x-stat-card label="Draft" :value="$draftProjects" color="text-yellow-600" />
     <x-stat-card label="Total Messages" :value="$totalMessages" color="text-blue-600" />
     <x-stat-card label="Unread Messages" :value="$unreadMessages" color="text-red-600" />
+</div>
+
+@if(session('success'))
+    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded-lg mb-6 text-sm">
+        {{ session('success') }}
+    </div>
+@endif
+
+{{-- Latihan Mandiri Pertemuan 13: Widget Cache Status & Queue Monitor --}}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+    {{-- Widget Status Cache --}}
+    <div class="lg:col-span-2 bg-white rounded-lg shadow-sm border border-gray-100 p-5">
+        <div class="flex items-center justify-between mb-3">
+            <h3 class="text-lg font-semibold text-gray-800">Status Cache Aplikasi</h3>
+            <form method="POST" action="{{ route('dashboard.cache.clear') }}">
+                @csrf
+                <button type="submit"
+                    class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded-lg">
+                    Bersihkan Semua Cache
+                </button>
+            </form>
+        </div>
+
+        <ul class="divide-y divide-gray-100 text-sm">
+            @foreach ($cacheStatuses as $item)
+                <li class="py-2.5 flex items-center justify-between">
+                    <div>
+                        <span class="font-medium text-gray-800">{{ $item['label'] }}</span>
+                        <code class="ml-2 text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">{{ $item['key'] }}</code>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        @if ($item['cached'])
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-green-100 text-green-700">
+                                Cached (HIT)
+                            </span>
+                            <form method="POST" action="{{ route('dashboard.cache.clear') }}">
+                                @csrf
+                                <input type="hidden" name="key" value="{{ $item['key'] }}">
+                                <button type="submit" class="text-xs text-red-600 hover:underline font-medium">
+                                    Forget
+                                </button>
+                            </form>
+                        @else
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-600">
+                                Kosong (MISS)
+                            </span>
+                        @endif
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+
+    {{-- Widget Queue Monitor --}}
+    <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-5 flex flex-col justify-between">
+        <div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-3">Monitor Antrean (Queue)</h3>
+            <div class="space-y-3">
+                <div class="p-3.5 rounded-lg bg-amber-50 border border-amber-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-amber-700">Pending Jobs</p>
+                        <p class="text-xs text-amber-600 mt-0.5">Menunggu diproses worker</p>
+                    </div>
+                    <span class="text-2xl font-bold text-amber-700">{{ $pendingJobs }}</span>
+                </div>
+
+                <div class="p-3.5 rounded-lg bg-red-50 border border-red-100 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase text-red-700">Failed Jobs</p>
+                        <p class="text-xs text-red-600 mt-0.5">Gagal setelah batas percobaan</p>
+                    </div>
+                    <span class="text-2xl font-bold text-red-700">{{ $failedJobs }}</span>
+                </div>
+            </div>
+        </div>
+        <p class="text-xs text-gray-400 mt-4">
+            Jalankan <code class="bg-gray-100 px-1 py-0.5 rounded">php artisan queue:work</code> untuk memproses antrean.
+        </p>
+    </div>
 </div>
 
 {{-- Latihan Mandiri: project per kategori (withCount) + skill teratas --}}

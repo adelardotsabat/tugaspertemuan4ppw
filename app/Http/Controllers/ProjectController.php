@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\Project;
 use App\Models\Technology;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -25,7 +26,7 @@ class ProjectController extends Controller
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('title', 'like', '%' . $search . '%')
-                    ->orWhere('description', 'like', '%' . $search . '%');
+                      ->orWhere('description', 'like', '%' . $search . '%');
                 });
             })
             ->when(in_array($status, ['published', 'draft']), function ($query) use ($status) {
@@ -77,6 +78,8 @@ class ProjectController extends Controller
 
         $project = Project::create($validatedData);
         $project->technologies()->attach($technologyIds);
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.index')
                          ->with('success', 'Project berhasil ditambahkan.');
@@ -134,15 +137,18 @@ class ProjectController extends Controller
         $project->update($validatedData);
         $project->technologies()->sync($technologyIds);
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.index')
                          ->with('success', 'Project berhasil diperbarui.');
     }
 
-    // Soft delete: file sengaja TIDAK dihapus, karena project masih bisa di-restore
     public function destroy(string $id)
     {
         $project = Project::findOrFail($id);
         $project->delete();
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.index')
                          ->with('success', 'Project berhasil dipindahkan ke sampah.');
@@ -159,11 +165,12 @@ class ProjectController extends Controller
         $project = Project::withTrashed()->findOrFail($id);
         $project->restore();
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.trash')
                          ->with('success', 'Project berhasil dipulihkan.');
     }
 
-    // Hapus permanen: di sini thumbnail dan semua gambar gallery ikut dihapus dari storage
     public function forceDelete(string $id)
     {
         $project = Project::withTrashed()->with('images')->findOrFail($id);
@@ -176,6 +183,8 @@ class ProjectController extends Controller
         }
 
         $project->forceDelete();
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.trash')
                          ->with('success', 'Project berhasil dihapus secara permanen.');

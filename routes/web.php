@@ -10,17 +10,9 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactAdminController;
 
 // ===== Route publik =====
-Route::get('/', function () {
-    return view('home');
-})->name('home');
-
-Route::get('/about', function () {
-    return view('about');
-})->name('about');
-
-Route::get('/education', function () {
-    return view('education');
-})->name('education');
+Route::get('/', [PortfolioController::class, 'home'])->name('home');
+Route::get('/about', [PortfolioController::class, 'about'])->name('about');
+Route::get('/education', [PortfolioController::class, 'education'])->name('education');
 
 Route::get('/portfolio', [PortfolioController::class, 'projects'])->name('portfolio.projects');
 Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
@@ -33,6 +25,7 @@ Route::get('/profile-saya', function () {
 // ===== Route admin =====
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('dashboard/cache/clear', [DashboardController::class, 'clearCache'])->name('dashboard.cache.clear');
 
     Route::resource('projects', ProjectController::class);
 
@@ -48,18 +41,16 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // Latihan Mandiri: edit & update skill
     Route::resource('skills', SkillController::class)->only(['edit', 'update']);
+
+    // Latihan Mandiri: Admin Contacts
+    Route::get('contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
+    Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
 });
-
-
 
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:contact')
     ->name('contact.store');
-
-// Latihan Mandiri: Admin Contacts
-Route::get('contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
-Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
 
 // Route login/logout dari Breeze
 require __DIR__.'/auth.php';

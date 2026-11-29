@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Skill;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\Rule;
 
 class SkillController extends Controller
@@ -21,11 +22,12 @@ class SkillController extends Controller
                 'string',
                 'min:2',
                 'max:255',
-                Rule::unique('skills', 'name')->ignore($skill->id),   // boleh simpan nama yang sama dengan dirinya sendiri
+                Rule::unique('skills', 'name')->ignore($skill->id),
             ],
         ]);
 
         $skill->update($validated);
+        Cache::forget('portfolio.skills');
 
         return redirect()->route('dashboard')
                          ->with('success', 'Skill berhasil diperbarui.');
