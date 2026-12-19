@@ -1,12 +1,4 @@
-# ---------- Stage 1: build aset front-end (Vite) ----------
-FROM node:22-alpine AS assets
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
-COPY . .
-RUN npm run build
-
-# ---------- Stage 2: dependency PHP (Composer) ----------
+# ---------- Stage 1: dependency PHP (Composer) ----------
 FROM composer:2 AS vendor
 WORKDIR /app
 COPY composer.json composer.lock ./
@@ -14,8 +6,18 @@ RUN composer install --no-interaction --no-progress --prefer-dist --no-scripts -
 COPY . .
 RUN composer dump-autoload --optimize --no-scripts
 
-# ---------- Stage 3: image aplikasi (Apache + PHP 8.3) ----------
-FROM php:8.3-apache
+# ---------- Stage 2: build aset front-end (Vite + Tailwind) ----------
+# vendor disalin dulu karena app.css memakai @source ke view pagination di vendor/laravel
+FROM node:22-alpine AS assets
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+COPY --from=vendor /app/vendor ./vendor
+RUN npm run build
+
+# ---------- Stage 3: image aplikasi (Apache + PHP 8.2) ----------
+FROM php:8.2-apache
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl libzip-dev libpng-dev libjpeg-dev libwebp-dev libfreetype6-dev \
