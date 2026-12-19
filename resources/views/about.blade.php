@@ -3,6 +3,9 @@
 @section('title', 'About - Portfolio')
 
 @section('content')
-    <h1>Tentang Saya</h1>
-    <p>Saya adalah seorang mahasiswa UGM jurusan TRPL.</p>
+    <x-page-header title="Tentang Saya" subtitle="Sedikit perkenalan tentang saya." />
+
+    <x-card>
+        <p class="text-gray-700 leading-relaxed">Saya adalah seorang mahasiswa UGM jurusan TRPL.</p>
+    </x-card>
 @endsection

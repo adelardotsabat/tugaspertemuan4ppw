@@ -3,7 +3,7 @@
 @section('title', $project->title . ' - Portfolio')
 
 @section('content')
-<div class="max-w-4xl mx-auto py-8 px-4">
+<div class="max-w-4xl mx-auto">
     <div class="mb-6">
         <a href="{{ route('portfolio.projects') }}"
            class="inline-flex items-center text-sm font-medium text-gray-600 hover:text-blue-600 transition">
@@ -11,7 +11,7 @@
         </a>
     </div>
 
-    <article class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden p-6 md:p-8">
+    <article class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden p-6 md:p-8">
         {{-- Metadata & Badge --}}
         <div class="flex flex-wrap items-center gap-2 mb-3">
             @if ($project->category)
@@ -33,7 +33,7 @@
             @endif
         </div>
 
-        <h1 class="text-3xl font-extrabold text-gray-900 mb-3">{{ $project->title }}</h1>
+        <h1 class="text-3xl font-bold text-gray-900 mb-3">{{ $project->title }}</h1>
 
         @if ($project->short_description)
             <p class="text-base text-gray-600 mb-6">{{ $project->short_description }}</p>
@@ -44,14 +44,14 @@
             <div class="flex flex-wrap gap-3 mb-6">
                 @if ($project->project_url)
                     <a href="{{ $project->project_url }}" target="_blank" rel="noopener noreferrer"
-                       class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition">
+                       class="btn btn-primary">
                         Kunjungi Live Demo
                     </a>
                 @endif
 
                 @if ($project->repository_url)
                     <a href="{{ $project->repository_url }}" target="_blank" rel="noopener noreferrer"
-                       class="bg-gray-800 hover:bg-gray-900 text-white text-sm font-medium px-4 py-2 rounded-lg shadow-sm transition">
+                       class="btn bg-gray-800 text-white hover:bg-gray-900">
                         Lihat Repository
                     </a>
                 @endif

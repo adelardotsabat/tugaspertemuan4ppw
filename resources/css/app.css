@@ -9,7 +9,8 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
-/* Reset & Body Style */
+
+/* ===== Base ===== */
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     margin: 0;
@@ -18,22 +19,43 @@ body {
     color: #333;
 }
 
-/* Navbar Styling */
-nav {
+/* ===== Komponen yang dipakai ulang di semua halaman publik ===== */
+@layer components {
+    /* input, select, textarea */
+    .field {
+        @apply w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900
+               focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200;
+    }
+
+    /* tombol */
+    .btn {
+        @apply inline-flex items-center justify-center rounded-lg px-5 py-2 text-sm font-medium shadow-sm transition;
+    }
+    .btn-primary {
+        @apply bg-blue-600 text-white hover:bg-blue-700;
+    }
+    .btn-secondary {
+        @apply bg-gray-100 text-gray-700 shadow-none hover:bg-gray-200;
+    }
+}
+
+/* ===== Navbar (khusus nav situs, supaya <nav> pagination tidak ikut kena) ===== */
+.site-nav {
     background-color: #1e293b;
     padding: 1rem 2rem;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
-nav ul {
+.site-nav ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
+    align-items: center;
     gap: 20px;
 }
 
-nav ul li a {
+.site-nav ul li a {
     color: #f8fafc;
     text-decoration: none;
     font-weight: 600;
@@ -43,51 +65,22 @@ nav ul li a {
     transition: background-color 0.3s ease;
 }
 
-nav ul li a:hover {
+.site-nav ul li a:hover,
+.site-nav ul li a.active {
     background-color: #334155;
     color: #38bdf8;
 }
 
-/* Main Content Area */
-main {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 24px;
-    background: #ffffff;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    min-height: 300px;
-}
-
-/* Footer Styling */
-footer {
-    text-align: center;
-    padding: 20px;
-    color: #64748b;
-    font-size: 0.9rem;
-    margin-top: 40px;
-}
-
-footer hr {
-    border: none;
-    border-top: 1px solid #e2e8f0;
-    margin-bottom: 20px;
-}
-
 /* Menu Login/Logout: kecil, rata kanan, beda dari menu halaman */
-nav ul {
-    align-items: center;
-}
-
-nav ul li.nav-auth {
-    margin-left: auto; /* dorong ke kanan */
+.site-nav ul li.nav-auth {
+    margin-left: auto;
     display: flex;
     align-items: baseline;
     gap: 10px;
 }
 
-nav ul li.nav-auth a,
-nav ul li.nav-auth button {
+.site-nav ul li.nav-auth a,
+.site-nav ul li.nav-auth button {
     background: none;
     border: none;
     border-radius: 0;
@@ -100,14 +93,28 @@ nav ul li.nav-auth button {
     text-decoration: underline;
 }
 
-nav ul li.nav-auth a:hover,
-nav ul li.nav-auth button:hover {
+.site-nav ul li.nav-auth a:hover,
+.site-nav ul li.nav-auth button:hover {
     background: none;
     color: #38bdf8;
 }
 
-/* Nama user yang sedang login di navbar */
-nav ul li.nav-auth span {
+.site-nav ul li.nav-auth span {
     font-size: 0.8rem;
     color: #cbd5e1;
+}
+
+/* ===== Footer ===== */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 40px;
+}
+
+footer hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin-bottom: 20px;
 }

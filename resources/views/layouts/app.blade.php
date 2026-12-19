@@ -6,13 +6,13 @@
     <title>@yield('title', 'Portfolio Saya')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
     {{-- Partial Navbar --}}
     @include('partials.navbar')
 
-    {{-- Main Content --}}
-    <main style="padding: 20px;">
+    {{-- Main Content: satu lebar dan satu padding untuk semua halaman --}}
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-10">
         @yield('content')
     </main>
 
