@@ -5,6 +5,7 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\SkillController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactAdminController;
@@ -22,8 +23,8 @@ Route::get('/profile-saya', function () {
     return view('profile-saya');
 })->middleware('auth')->name('profile.saya');
 
-// ===== Route admin =====
-Route::middleware(['auth', 'admin'])->group(function () {
+// ===== Route admin (semua URL diawali /post) =====
+Route::prefix('post')->middleware(['auth', 'admin'])->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('dashboard/cache/clear', [DashboardController::class, 'clearCache'])->name('dashboard.cache.clear');
 
@@ -41,6 +42,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     // Latihan Mandiri: edit & update skill
     Route::resource('skills', SkillController::class)->only(['edit', 'update']);
+
+    // Kategori (rename -> invalidasi cache)
+    Route::resource('categories', CategoryController::class)->only(['index', 'edit', 'update']);
 
     // Latihan Mandiri: Admin Contacts
     Route::get('contacts', [ContactAdminController::class, 'index'])->name('contacts.index');

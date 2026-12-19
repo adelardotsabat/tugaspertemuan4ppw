@@ -26,6 +26,10 @@
                class="block px-3 py-2 rounded-lg {{ request()->routeIs('projects.trash') ? 'bg-slate-700 text-white font-semibold' : 'hover:bg-slate-700' }}">
                 Trash
             </a>
+            <a href="{{ route('categories.index') }}"
+               class="block px-3 py-2 rounded-lg {{ request()->routeIs('categories.*') ? 'bg-slate-700 text-white font-semibold' : 'hover:bg-slate-700' }}">
+                Kategori
+            </a>
             <a href="{{ route('contacts.index') }}"
                class="block px-3 py-2 rounded-lg {{ request()->routeIs('contacts.*') ? 'bg-slate-700 text-white font-semibold' : 'hover:bg-slate-700' }}">
                 Messages
