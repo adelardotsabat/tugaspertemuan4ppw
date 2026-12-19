@@ -11,7 +11,7 @@ class ProjectController extends Controller
 {
     public function index(Request $request)
     {
-        $projects = Project::with(['category', 'technologies'])
+        $projects = Project::published()->with(['category', 'technologies'])
             ->when($request->search, function ($query, $search) {
                 $query->where(function ($q) use ($search) {
                     $q->where('title', 'like', "%{$search}%")
@@ -32,6 +32,8 @@ class ProjectController extends Controller
 
     public function show(Project $project)
     {
+        abort_if($project->status !== 'published', 404);
+
         $project->load(['category', 'technologies', 'images']);
 
         return new ProjectResource($project);
